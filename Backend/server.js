@@ -24,8 +24,8 @@ app.use('/api/admin', adminRoutes);
 
 // Connect to MongoDB
 mongoose.connect(process.env.MONGO_URI)
-.then(() => console.log('MongoDB Connected to BloodBank Data'))
-.catch(err => console.log('MongoDB Connection Error: ', err));
+    .then(() => console.log('MongoDB Connected to BloodBank Data'))
+    .catch(err => console.log('MongoDB Connection Error: ', err));
 
 // Fallback Route
 app.get('/', (req, res) => res.send('Blood Bank API is running'));

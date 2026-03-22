@@ -11,7 +11,7 @@ export const AuthProvider = ({ children }) => {
     // Check if token exists in localStorage on initial load
     const token = localStorage.getItem('token');
     const userData = localStorage.getItem('user');
-    
+
     if (token && userData) {
       setUser(JSON.parse(userData));
     }
@@ -26,10 +26,10 @@ export const AuthProvider = ({ children }) => {
       setUser(res.data.user);
       return { success: true };
     } catch (error) {
-       return { 
-         success: false, 
-         message: error.response?.data?.message || 'Login failed.' 
-       };
+      return {
+        success: false,
+        message: error.response?.data?.message || 'Login failed.'
+      };
     }
   };
 
@@ -41,10 +41,10 @@ export const AuthProvider = ({ children }) => {
       setUser(res.data.user);
       return { success: true };
     } catch (error) {
-       return { 
-         success: false, 
-         message: error.response?.data?.message || 'Registration failed.' 
-       };
+      return {
+        success: false,
+        message: error.response?.data?.message || 'Registration failed.'
+      };
     }
   };
 

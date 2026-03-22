@@ -10,7 +10,7 @@ const fade = (d = 0) => ({ initial: { opacity: 0, y: 16 }, animate: { opacity: 1
 const Dashboard = () => {
   const { user } = useContext(AuthContext);
   const [requests, setRequests] = useState([]);
-  useEffect(() => { axios.get('http://localhost:5000/api/requests').then(r => setRequests(r.data.slice(0, 5))).catch(() => {}); }, []);
+  useEffect(() => { axios.get('http://localhost:5000/api/requests').then(r => setRequests(r.data.slice(0, 5))).catch(() => { }); }, []);
   if (!user) return null;
 
   const stats = [

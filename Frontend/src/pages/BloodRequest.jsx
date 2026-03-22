@@ -50,7 +50,7 @@ const BloodRequest = () => {
     if (token) {
       axios.get('http://localhost:5000/api/requests/my', {
         headers: { Authorization: `Bearer ${token}` }
-      }).then(r => setMyRequests(r.data)).catch(() => {});
+      }).then(r => setMyRequests(r.data)).catch(() => { });
     }
   }, [token, refreshKey]);
 
@@ -96,9 +96,8 @@ const BloodRequest = () => {
           { id: 'status', label: `My Requests (${myRequests.length})`, icon: <Clock size={14} /> },
         ].map(t => (
           <button key={t.id} onClick={() => setTab(t.id)}
-            className={`flex items-center gap-2 rounded-xl text-sm font-semibold transition-all cursor-pointer border-none ${
-              tab === t.id ? 'bg-red-600 text-white' : 'bg-white text-gray-500 hover:bg-gray-50'
-            }`}
+            className={`flex items-center gap-2 rounded-xl text-sm font-semibold transition-all cursor-pointer border-none ${tab === t.id ? 'bg-red-600 text-white' : 'bg-white text-gray-500 hover:bg-gray-50'
+              }`}
             style={{ padding: '10px 20px', boxShadow: tab === t.id ? '0 2px 8px rgba(220,38,38,0.2)' : '0 1px 3px rgba(0,0,0,0.04)' }}>
             {t.icon} {t.label}
           </button>
@@ -112,9 +111,8 @@ const BloodRequest = () => {
           style={{ padding: 32, boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
 
           {result && (
-            <div className={`flex items-center gap-3 rounded-xl text-sm font-medium border ${
-              result.ok ? 'bg-green-50 border-green-200 text-green-700' : 'bg-red-50 border-red-200 text-red-600'
-            }`} style={{ padding: '14px 20px', marginBottom: 28 }}>
+            <div className={`flex items-center gap-3 rounded-xl text-sm font-medium border ${result.ok ? 'bg-green-50 border-green-200 text-green-700' : 'bg-red-50 border-red-200 text-red-600'
+              }`} style={{ padding: '14px 20px', marginBottom: 28 }}>
               {result.ok ? <CheckCircle2 size={18} /> : <XCircle size={18} />} {result.msg}
             </div>
           )}
@@ -126,11 +124,10 @@ const BloodRequest = () => {
                 <motion.button key={bg} type="button"
                   onClick={() => setForm({ ...form, bloodGroupNeeded: bg })}
                   whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
-                  className={`rounded-xl text-sm font-bold border-2 transition-all cursor-pointer ${
-                    form.bloodGroupNeeded === bg
+                  className={`rounded-xl text-sm font-bold border-2 transition-all cursor-pointer ${form.bloodGroupNeeded === bg
                       ? 'bg-gradient-to-br from-red-600 to-red-500 text-white border-red-500'
                       : 'bg-white text-gray-500 border-gray-200 hover:border-red-300 hover:text-red-500'
-                  }`}
+                    }`}
                   style={{ padding: '14px 0', boxShadow: form.bloodGroupNeeded === bg ? '0 4px 14px rgba(220,38,38,0.25)' : 'none' }}>
                   {bg}
                 </motion.button>
@@ -144,9 +141,8 @@ const BloodRequest = () => {
                 const isActive = form.urgency === u;
                 return (
                   <button key={u} type="button" onClick={() => setForm({ ...form, urgency: u })}
-                    className={`rounded-xl text-sm font-semibold border-2 transition-all cursor-pointer ${
-                      isActive ? `${c.bg} ${c.text} ${c.border}` : 'bg-white text-gray-400 border-gray-200 hover:border-gray-300'
-                    }`}
+                    className={`rounded-xl text-sm font-semibold border-2 transition-all cursor-pointer ${isActive ? `${c.bg} ${c.text} ${c.border}` : 'bg-white text-gray-400 border-gray-200 hover:border-gray-300'
+                      }`}
                     style={{ padding: '12px 0', boxShadow: isActive ? '0 2px 8px rgba(0,0,0,0.06)' : 'none' }}>
                     {u === 'Critical' && '🔴 '}{u === 'Urgent' && '🟡 '}{u === 'Normal' && '🟢 '}{u}
                   </button>

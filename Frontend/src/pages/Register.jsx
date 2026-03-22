@@ -4,6 +4,19 @@ import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { UserPlus, User, Phone, CreditCard, Mail, Lock, ArrowRight } from 'lucide-react';
 
+const Field = ({ icon: Icon, label, name, type = 'text', placeholder, value, onChange }) => (
+  <div>
+    <label className="block text-sm font-semibold text-gray-700 mb-2">{label}</label>
+    <div className="relative">
+      <Icon size={16} className="absolute text-gray-400" style={{ left: 14, top: '50%', transform: 'translateY(-50%)' }} />
+      <input type={type} name={name} required placeholder={placeholder}
+        value={value} onChange={onChange}
+        className="w-full border border-gray-200 rounded-xl text-sm text-gray-800 bg-gray-50 outline-none transition-all focus:border-red-400 focus:ring-2 focus:ring-red-100"
+        style={{ padding: '14px 14px 14px 42px' }} />
+    </div>
+  </div>
+);
+
 const Register = () => {
   const [formData, setFormData] = useState({
     name: '', phone: '', aadharNumber: '', bloodGroup: 'A+', email: '', password: ''
@@ -25,19 +38,6 @@ const Register = () => {
   };
 
   const groups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
-
-  const Field = ({ icon: Icon, label, name, type = 'text', placeholder }) => (
-    <div>
-      <label className="block text-sm font-semibold text-gray-700 mb-2">{label}</label>
-      <div className="relative">
-        <Icon size={16} className="absolute text-gray-400" style={{ left: 14, top: '50%', transform: 'translateY(-50%)' }} />
-        <input type={type} name={name} required placeholder={placeholder}
-          value={formData[name]} onChange={handleChange}
-          className="w-full border border-gray-200 rounded-xl text-sm text-gray-800 bg-gray-50 outline-none transition-all focus:border-red-400 focus:ring-2 focus:ring-red-100"
-          style={{ padding: '14px 14px 14px 42px' }} />
-      </div>
-    </div>
-  );
 
   return (
     <div style={{ minHeight: 'calc(100vh - 68px)' }}
@@ -76,12 +76,12 @@ const Register = () => {
 
           <form onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-              <Field icon={User} label="Full Name" name="name" placeholder="John Doe" />
-              <Field icon={Phone} label="Phone Number" name="phone" placeholder="98765 43210" />
+              <Field icon={User} label="Full Name" name="name" value={formData.name} onChange={handleChange} placeholder="John Doe" />
+              <Field icon={Phone} label="Phone Number" name="phone" value={formData.phone} onChange={handleChange} placeholder="98765 43210" />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-              <Field icon={CreditCard} label="Aadhar Number" name="aadharNumber" placeholder="1234 5678 9012" />
+              <Field icon={CreditCard} label="Aadhar Number" name="aadharNumber" value={formData.aadharNumber} onChange={handleChange} placeholder="1234 5678 9012" />
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">Blood Group</label>
                 <div className="grid grid-cols-4 gap-1.5">
@@ -101,10 +101,10 @@ const Register = () => {
             </div>
 
             <div className="mb-5">
-              <Field icon={Mail} label="Email Address" name="email" type="email" placeholder="you@email.com" />
+              <Field icon={Mail} label="Email Address" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="you@email.com" />
             </div>
             <div className="mb-6">
-              <Field icon={Lock} label="Password" name="password" type="password" placeholder="Min 6 characters" />
+              <Field icon={Lock} label="Password" name="password" type="password" value={formData.password} onChange={handleChange} placeholder="Min 6 characters" />
             </div>
 
             <button type="submit" disabled={loading}

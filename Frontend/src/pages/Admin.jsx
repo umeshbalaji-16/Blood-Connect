@@ -88,7 +88,7 @@ const AdminPanel = () => {
     Promise.all([
       axios.get('http://localhost:5000/api/admin/users'),
       axios.get('http://localhost:5000/api/admin/requests'),
-    ]).then(([u, r]) => { setUsers(u.data); setRequests(r.data); }).catch(() => {});
+    ]).then(([u, r]) => { setUsers(u.data); setRequests(r.data); }).catch(() => { });
   }, [navigate]);
 
   const exportCSV = (data, filename) => {
@@ -119,7 +119,7 @@ const AdminPanel = () => {
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5" style={{ marginBottom: 48 }}>
         {[{ icon: <Users size={20} />, label: 'Registered Users', value: users.length },
-          { icon: <Droplets size={20} />, label: 'Blood Requests', value: requests.length }
+        { icon: <Droplets size={20} />, label: 'Blood Requests', value: requests.length }
         ].map((s, i) => (
           <motion.div key={i} {...fade(0.05 + i * 0.05)}
             className="bg-white rounded-2xl border border-gray-100 flex items-center gap-5 hover:border-gray-200 transition-all"
@@ -137,9 +137,8 @@ const AdminPanel = () => {
       <div className="flex items-center gap-2" style={{ marginBottom: 28 }}>
         {['users', 'requests'].map(t => (
           <button key={t} onClick={() => setTab(t)}
-            className={`rounded-xl text-sm font-semibold transition-all cursor-pointer border-none ${
-              tab === t ? 'bg-red-600 text-white' : 'bg-transparent text-gray-500 hover:bg-gray-100'
-            }`}
+            className={`rounded-xl text-sm font-semibold transition-all cursor-pointer border-none ${tab === t ? 'bg-red-600 text-white' : 'bg-transparent text-gray-500 hover:bg-gray-100'
+              }`}
             style={{ padding: '10px 20px', boxShadow: tab === t ? '0 2px 8px rgba(220,38,38,0.2)' : 'none' }}>
             {t.charAt(0).toUpperCase() + t.slice(1)}
           </button>
