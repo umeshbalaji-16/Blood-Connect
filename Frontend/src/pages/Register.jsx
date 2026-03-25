@@ -1,5 +1,6 @@
 import React, { useState, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
+import { LanguageContext } from '../context/LanguageContext';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { UserPlus, User, Phone, CreditCard, Mail, Lock, ArrowRight } from 'lucide-react';
@@ -22,6 +23,7 @@ const Register = () => {
     name: '', phone: '', aadharNumber: '', bloodGroup: 'A+', email: '', password: ''
   });
   const { register } = useContext(AuthContext);
+  const { t } = useContext(LanguageContext);
   const navigate = useNavigate();
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -62,8 +64,8 @@ const Register = () => {
           >
             <UserPlus size={26} className="text-white" />
           </motion.div>
-          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">Join BloodConnect</h1>
-          <p className="text-gray-400 mt-2 text-base">Register as a donor for the College Blood Camp</p>
+          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">{t('joinBloodConnect')}</h1>
+          <p className="text-gray-400 mt-2 text-base">{t('registerDonorText')}</p>
         </div>
 
         <div className="bg-white rounded-2xl border border-gray-200 p-8"
@@ -76,14 +78,14 @@ const Register = () => {
 
           <form onSubmit={handleSubmit}>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-              <Field icon={User} label="Full Name" name="name" value={formData.name} onChange={handleChange} placeholder="John Doe" />
-              <Field icon={Phone} label="Phone Number" name="phone" value={formData.phone} onChange={handleChange} placeholder="98765 43210" />
+              <Field icon={User} label={t('fullName')} name="name" value={formData.name} onChange={handleChange} placeholder={t('fullNamePlaceholder')} />
+              <Field icon={Phone} label={t('phoneNumber')} name="phone" value={formData.phone} onChange={handleChange} placeholder={t('phonePlaceholder')} />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
-              <Field icon={CreditCard} label="Aadhar Number" name="aadharNumber" value={formData.aadharNumber} onChange={handleChange} placeholder="1234 5678 9012" />
+              <Field icon={CreditCard} label={t('aadharNumber')} name="aadharNumber" value={formData.aadharNumber} onChange={handleChange} placeholder={t('aadharPlaceholder')} />
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Blood Group</label>
+                <label className="block text-sm font-semibold text-gray-700 mb-2">{t('bloodGroup')}</label>
                 <div className="grid grid-cols-4 gap-1.5">
                   {groups.map(bg => (
                     <button key={bg} type="button" onClick={() => setFormData({...formData, bloodGroup: bg})}
@@ -101,23 +103,23 @@ const Register = () => {
             </div>
 
             <div className="mb-5">
-              <Field icon={Mail} label="Email Address" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="you@email.com" />
+              <Field icon={Mail} label={t('emailAddress')} name="email" type="email" value={formData.email} onChange={handleChange} placeholder={t('emailPlaceholder')} />
             </div>
             <div className="mb-6">
-              <Field icon={Lock} label="Password" name="password" type="password" value={formData.password} onChange={handleChange} placeholder="Min 6 characters" />
+              <Field icon={Lock} label={t('password')} name="password" type="password" value={formData.password} onChange={handleChange} placeholder={t('passwordMinLength')} />
             </div>
 
             <button type="submit" disabled={loading}
               className="w-full rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-red-600 to-red-500 text-white hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
               style={{ padding: '14px 0', boxShadow: loading ? 'none' : '0 4px 14px rgba(220, 38, 38, 0.3)' }}>
-              {loading ? 'Creating Account...' : <><span>Create Account</span> <ArrowRight size={16} /></>}
+              {loading ? t('creatingAccount') : <><span>{t('createAccount')}</span> <ArrowRight size={16} /></>}
             </button>
           </form>
         </div>
 
         <p className="text-center mt-7 text-gray-500 text-sm">
-          Already have an account?{' '}
-          <Link to="/login" className="text-red-600 font-semibold hover:underline">Sign In</Link>
+          {t('alreadyHaveAccount')}{' '}
+          <Link to="/login" className="text-red-600 font-semibold hover:underline">{t('signIn')}</Link>
         </p>
       </motion.div>
     </div>

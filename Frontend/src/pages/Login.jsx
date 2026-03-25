@@ -1,5 +1,6 @@
 import React, { useState, useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
+import { LanguageContext } from '../context/LanguageContext';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Heart, Mail, Lock, ArrowRight } from 'lucide-react';
@@ -8,6 +9,7 @@ const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const { login } = useContext(AuthContext);
+  const { t } = useContext(LanguageContext);
   const navigate = useNavigate();
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -47,8 +49,8 @@ const Login = () => {
           >
             <Heart size={28} className="text-white" style={{ fill: 'white' }} />
           </motion.div>
-          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">Welcome back</h1>
-          <p className="text-gray-400 mt-2 text-base">Sign in to your BloodConnect account</p>
+          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">{t('welcomeBack')}</h1>
+          <p className="text-gray-400 mt-2 text-base">{t('signInToBloodConnect')}</p>
         </div>
 
         {/* Form Card */}
@@ -62,13 +64,13 @@ const Login = () => {
 
           <form onSubmit={handleSubmit}>
             <div className="mb-5">
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">{t('email')}</label>
               <div className="relative">
                 <Mail size={16} className="absolute text-gray-400" style={{ left: 14, top: '50%', transform: 'translateY(-50%)' }} />
                 <input
                   type="email"
                   required
-                  placeholder="you@email.com"
+                  placeholder={t('emailPlaceholder')}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full border border-gray-200 rounded-xl text-sm text-gray-800 bg-gray-50 outline-none transition-all focus:border-red-400 focus:ring-2 focus:ring-red-100"
@@ -78,13 +80,13 @@ const Login = () => {
             </div>
 
             <div className="mb-6">
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">{t('password')}</label>
               <div className="relative">
                 <Lock size={16} className="absolute text-gray-400" style={{ left: 14, top: '50%', transform: 'translateY(-50%)' }} />
                 <input
                   type="password"
                   required
-                  placeholder="••••••••"
+                  placeholder={t('passwordPlaceholder')}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full border border-gray-200 rounded-xl text-sm text-gray-800 bg-gray-50 outline-none transition-all focus:border-red-400 focus:ring-2 focus:ring-red-100"
@@ -99,17 +101,17 @@ const Login = () => {
               className="w-full rounded-xl font-semibold text-sm flex items-center justify-center gap-2 transition-all bg-gradient-to-r from-red-600 to-red-500 text-white hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
               style={{ padding: '14px 0', boxShadow: loading ? 'none' : '0 4px 14px rgba(220, 38, 38, 0.3)' }}
             >
-              {loading ? 'Signing in...' : <><span>Sign In</span> <ArrowRight size={16} /></>}
+              {loading ? t('signingIn') : <><span>{t('signIn')}</span> <ArrowRight size={16} /></>}
             </button>
           </form>
         </div>
 
         <p className="text-center mt-7 text-gray-500 text-sm">
-          Don't have an account?{' '}
-          <Link to="/register" className="text-red-600 font-semibold hover:underline">Register</Link>
+          {t('dontHaveAccount')}{' '}
+          <Link to="/register" className="text-red-600 font-semibold hover:underline">{t('register')}</Link>
         </p>
         <p className="text-center mt-2">
-          <Link to="/admin" className="text-gray-400 text-xs hover:text-red-500 transition-colors">Admin Login →</Link>
+          <Link to="/admin" className="text-gray-400 text-xs hover:text-red-500 transition-colors">{t('adminLogin')}</Link>
         </p>
       </motion.div>
     </div>
